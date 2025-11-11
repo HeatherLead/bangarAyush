@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import GradientBackground from "@/src/components/lightswind/gradient-background";
 import SmokeyCursor from "@/src/components/lightswind/smokey-cursor";
-
+import SmoothCursor from "@/src/components/lightswind/smooth-cursor";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -32,6 +32,13 @@ export default function RootLayout({
         <GradientBackground
           backdropBlurAmount="xl"
           className="rounded-xl shadow-xl -z-50"
+        />
+        <SmoothCursor
+          size={15}
+          color="black"
+          rotateOnMove={false}
+          scaleOnClick={true}
+          glowEffect={true}
         />
         <SmokeyCursor
           simulationResolution={64}
