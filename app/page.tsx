@@ -5,7 +5,7 @@ import DockWrapper from "@/components/DockWrapper";
 import ThreeDHoverGallery from "@/src/components/lightswind/3d-hover-gallery";
 import ImageReveal from "@/src/components/lightswind/image-reveal";
 import { ScrollTimeline } from "@/src/components/lightswind/scroll-timeline";
-import { EVENTS, SOCIALS } from "@/store/Data";
+import { EVENTS } from "@/store/Data";
 
 export default function Home() {
   return (
