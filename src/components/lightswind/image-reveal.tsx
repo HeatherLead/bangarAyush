@@ -8,6 +8,7 @@ export interface VisualItem {
   key: number;
   url: string;
   label: string;
+  link: string;
 }
 
 const visualData: VisualItem[] = [
@@ -15,21 +16,25 @@ const visualData: VisualItem[] = [
     key: 1,
     url: "/archive/instagram.jpg",
     label: "Instagram",
+    link: "https://www.instagram.com/ayushbangar25",
   },
   {
     key: 2,
     url: "/archive/linkedin.jpg",
     label: "LinkedIn",
+    link: "https://www.linkedin.com/in/ayush-bangar-474608297",
   },
   {
     key: 3,
     url: "/archive/pinterest.jpg",
     label: "Pinterest",
+    link: "https://pin.it/2Oo1TFpV6",
   },
   {
     key: 4,
     url: "/archive/twitter.jpg",
     label: "Twitter",
+    link: "https://x.com/AyushBanga37854",
   },
 ];
 
@@ -63,6 +68,9 @@ const ImageReveal: React.FC = () => {
   const onHoverDeactivate = () => {
     setFocusedItem(null);
   };
+  const handleClick = (item: VisualItem) => {
+    window.open(item.link, "_blank");
+  };
 
   return (
     <div
@@ -75,6 +83,7 @@ const ImageReveal: React.FC = () => {
           key={item.key}
           className="p-4 cursor-pointer relative sm:flex items-center justify-between"
           onMouseEnter={() => onHoverActivate(item)}
+          onClick={() => handleClick(item)}
         >
           {!isLargeScreen && (
             <img
