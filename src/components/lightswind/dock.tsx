@@ -95,7 +95,7 @@ function DockItem({
     >
       <div className="flex items-center justify-center">{icon}</div>
       {badgeCount !== undefined && badgeCount > 0 && (
-        <span className="absolute -top-2 -right-2 flex items-center justify-center w-5 h-5 text-xs font-bold text-white bg-red-500 rounded-full">
+        <span className="fixed -top-2 -right-2 flex items-center justify-center w-5 h-5 text-xs font-bold text-white bg-red-500 rounded-full">
           {badgeCount > 99 ? "99+" : badgeCount}
         </span>
       )}
@@ -106,8 +106,8 @@ function DockItem({
             animate={{ opacity: 1, y: -10 }}
             exit={{ opacity: 0, y: 0 }}
             transition={{ duration: 0.2 }}
-            className="absolute -top-6 left-1/2 w-fit whitespace-pre rounded-md 
-            border    bg-[#060606] px-2 py-0.5 text-xs text-white"
+            className="fixed -bottom-8 left-1/2 w-fit whitespace-pre rounded-md 
+             bg-[#060606] px-2 py-0.5 text-xs text-white"
             style={{ x: "-50%" }}
             role="tooltip"
           >
@@ -135,7 +135,7 @@ interface DockProps {
   panelHeight?: number;
   dockHeight?: number;
   baseItemSize?: number;
-  position: "top";
+  position?: "top";
 }
 
 export default function Dock({
@@ -147,6 +147,7 @@ export default function Dock({
   panelHeight = 64,
   dockHeight = 256,
   baseItemSize = 50,
+  position = "top",
 }: DockProps) {
   const mouseX = useMotionValue(Infinity);
   const isHovered = useMotionValue(0);
@@ -164,7 +165,7 @@ export default function Dock({
   return (
     <motion.div
       style={{ height: animatedHeight }}
-      className="mx-2 flex max-w-full items-center fixed bottom-4 left-1/2 -translate-x-1/2 z-50"
+      className="mx-2 flex max-w-full items-center fixed"
     >
       <motion.div
         onMouseMove={({ pageX }) => {
@@ -175,7 +176,9 @@ export default function Dock({
           isHovered.set(0);
           mouseX.set(Infinity);
         }}
-        className={`flex items-end gap-4 w-fit rounded-2xl border px-4 pb-2 ${className}`}
+        className={`fixed bottom-2 left-1/2 -translate-x-1/2 transform 
+            flex items-end gap-4 w-fit rounded-2xl top-5
+             border border-gray-300   px-4 pb-2 ${className}`}
         style={{ height: panelHeight }}
         role="toolbar"
         aria-label="Application dock"

@@ -3,7 +3,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import GradientBackground from "@/src/components/lightswind/gradient-background";
 import SmokeyCursor from "@/src/components/lightswind/smokey-cursor";
-import DockWrapper from "@/components/DockWrapper";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -42,7 +41,6 @@ export default function RootLayout({
           enableShading={false}
         />
         {children}
-        <DockWrapper />
       </body>
     </html>
   );
