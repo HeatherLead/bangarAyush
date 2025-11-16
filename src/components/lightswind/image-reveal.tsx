@@ -81,7 +81,7 @@ const ImageReveal: React.FC = () => {
       {visualData.map((item) => (
         <div
           key={item.key}
-          className="p-4 cursor-pointer relative sm:flex items-center justify-between"
+          className="p-4 cursor-pointer relative sm:flex items-center justify-between "
           onMouseEnter={() => onHoverActivate(item)}
           onClick={() => handleClick(item)}
         >
@@ -95,7 +95,7 @@ const ImageReveal: React.FC = () => {
           <h2
             className={`newFont uppercase md:text-5xl sm:text-2xl text-xl font-semibold sm:py-6 py-2 leading-[100%] relative transition-colors duration-300 ${
               focusedItem?.key === item.key
-                ? "mix-blend-difference z-20 text-gray-300"
+                ? " z-20 text-[#b2c73a]"
                 : "text-foreground"
             }`}
           >
@@ -104,7 +104,7 @@ const ImageReveal: React.FC = () => {
           <button
             className={`sm:block hidden p-4 rounded-full transition-all duration-300 ease-out ${
               focusedItem?.key === item.key
-                ? "mix-blend-difference z-20 bg-white text-black"
+                ? " z-20 bg-[#b2c73a] text-white"
                 : ""
             }`}
           >

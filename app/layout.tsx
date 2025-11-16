@@ -10,7 +10,7 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PORTFOLIO | AYUSH",
+  title: "ayush bangar",
   description: "Software Engineer based in Mumbai, India",
 };
 

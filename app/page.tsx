@@ -5,6 +5,7 @@ import DockWrapper from "@/components/DockWrapper";
 import ThreeDHoverGallery from "@/src/components/lightswind/3d-hover-gallery";
 import ImageReveal from "@/src/components/lightswind/image-reveal";
 import { ScrollTimeline } from "@/src/components/lightswind/scroll-timeline";
+import ShinyText from "@/src/components/lightswind/shiny-text";
 import { EVENTS } from "@/store/Data";
 
 export default function Home() {
@@ -16,7 +17,15 @@ export default function Home() {
           <h1 className=" text-9xl font-bold">
             <span className="text-[#b2c73a]">AYUSH</span> BANGAR
           </h1>
-          <p className=" text-xl">Software Engineer based in Mumbai, India</p>
+          <ShinyText
+            size="xl"
+            baseColor="#171717"
+            shineColor="black"
+            shineWidth={10}
+            speed={0.1}
+          >
+            Software Engineer based in Mumbai, India
+          </ShinyText>
         </div>
 
         <ThreeDPerspectiveCard
@@ -49,7 +58,9 @@ export default function Home() {
         />
       </div>
       <div className="p-5">
-        <h1 className="text-7xl font-bold">MY EXPERIENCES</h1>
+        <h1 className="text-7xl font-bold">
+          MY <span className="text-[#b2c73a]">EXPERIENCES</span>
+        </h1>
         <ScrollTimeline
           events={EVENTS}
           progressIndicator={true}
@@ -57,6 +68,7 @@ export default function Home() {
           revealAnimation="scale"
           cardEffect="glow"
           smoothScroll={true}
+          activeColor="#b2c73a"
         />
       </div>
       <div className="p-20 flex flex-col items-center gap-20">

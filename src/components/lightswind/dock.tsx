@@ -165,7 +165,7 @@ export default function Dock({
   return (
     <motion.div
       style={{ height: animatedHeight }}
-      className="mx-2 flex max-w-full items-center fixed"
+      className="mx-2 flex max-w-full items-center fixed z-50"
     >
       <motion.div
         onMouseMove={({ pageX }) => {

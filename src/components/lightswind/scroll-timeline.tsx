@@ -386,7 +386,7 @@ export const ScrollTimeline = ({
                             {event.year}
                           </p>
                         )}
-                        <h3 className="text-xl font-bold mb-1">
+                        <h3 className="text-xl font-bold mb-1 text-[#b2c73a]">
                           {event.title}
                         </h3>
                         {event.subtitle && (
