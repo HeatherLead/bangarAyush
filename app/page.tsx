@@ -7,10 +7,13 @@ import ImageReveal from "@/src/components/lightswind/image-reveal";
 import { ScrollTimeline } from "@/src/components/lightswind/scroll-timeline";
 import ShinyText from "@/src/components/lightswind/shiny-text";
 import { EVENTS } from "@/store/Data";
+import { ReactLenis, useLenis } from "lenis/react";
 
 export default function Home() {
+  const lenis = useLenis((lenis) => {});
   return (
     <div className=" overflow-x-hidden relative text-[#3b3c38] ">
+      <ReactLenis root />
       <DockWrapper />
       <div className=" w-screen h-screen flex justify-evenly items-center p-5 md:p-20">
         <div className=" flex gap-5 flex-col justify-center items-start">
