@@ -1,12 +1,6 @@
 import { VisualItem } from "@/src/components/lightswind/image-reveal";
 export const EVENTS = [
   {
-    year: "2022",
-    title: "VESIT",
-    subtitle: "",
-    description: "Joined VESIT for bachelor's degree.",
-  },
-  {
     year: "2023",
     title: "FreeLancer",
     subtitle: "",
@@ -32,8 +26,9 @@ export const EVENTS = [
   },
   {
     year: "2025",
-    title: "Learning AI/ML",
+    title: "Co-Founder of Sanskriti",
     subtitle: "",
-    description: "Currently learning AI & ML for the past 6 months.",
+    description:
+      "Co-founded Sanskriti, a social startup focused on cultural preservation.",
   },
 ];

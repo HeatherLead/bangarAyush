@@ -49,7 +49,7 @@ export default function Home() {
         />
       </div>
       <div className="p-5">
-        <h1 className="text-7xl font-bold">MY JOURNEY</h1>
+        <h1 className="text-7xl font-bold">MY EXPERIENCES</h1>
         <ScrollTimeline
           events={EVENTS}
           progressIndicator={true}
@@ -58,10 +58,6 @@ export default function Home() {
           cardEffect="glow"
           smoothScroll={true}
         />
-      </div>
-      <div className="p-20 flex flex-col items-center gap-20">
-        <h1 className="text-7xl font-bold text-[#b2c73a]">ACHIEVEMENTS</h1>
-        <ImageReveal />
       </div>
       <div className="p-20 flex flex-col items-center gap-20">
         <h1 className="text-7xl font-bold text-[#b2c73a]">MY SOCIALS</h1>

@@ -1,21 +1,16 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import { JetBrains_Mono } from "next/font/google";
 import GradientBackground from "@/src/components/lightswind/gradient-background";
 import SmokeyCursor from "@/src/components/lightswind/smokey-cursor";
 import SmoothCursor from "@/src/components/lightswind/smooth-cursor";
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+import "./globals.css";
+const jetBrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  variable: "--font-jetbrains",
 });
 
 export const metadata: Metadata = {
-  title: "Ayush Bangar",
+  title: "PORTFOLIO | AYUSH",
   description: "Software Engineer based in Mumbai, India",
 };
 
@@ -26,9 +21,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased `}
-      >
+      <body className={` ${jetBrainsMono.variable} antialiased `}>
         <GradientBackground
           backdropBlurAmount="xl"
           className="rounded-xl shadow-xl -z-50"
