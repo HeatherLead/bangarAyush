@@ -1,34 +1,33 @@
-import { VisualItem } from "@/src/components/lightswind/image-reveal";
-export const EVENTS = [
+export interface Event {
+  year: string;
+  title: string;
+  img: string;
+}
+
+export const EVENTS: Event[] = [
   {
-    year: "2023",
-    title: "FreeLancer",
-    subtitle: "",
-    description: "Did a freelancing project for Maai Industries.",
+    year: "2025",
+    title: "HSBC Hackathon Winner",
+    img: "/archive/hsbc.jpg",
   },
   {
     year: "2024",
     title: "Full Stack Developer",
-    subtitle: "",
-    description: "Intern for 5 months at seequenze technologies.",
+    img: "/archive/developer.jpeg",
   },
   {
     year: "2025",
     title: "Bhashini Maha Hackathon Finalist",
-    subtitle: "",
-    description: "Secure Top 5  against founded startups .",
-  },
-  {
-    year: "2025",
-    title: "HSBC Hackathon Winner",
-    subtitle: "",
-    description: "Won HSBC Hackathon among 25k participants.",
+    img: "/archive/bhashini.jpg",
   },
   {
     year: "2025",
     title: "Co-Founder of Sanskriti",
-    subtitle: "",
-    description:
-      "Co-founded Sanskriti, a social startup focused on cultural preservation.",
+    img: "/archive/sanskriti.png",
+  },
+  {
+    year: "2023",
+    title: "FreeLancer",
+    img: "/archive/freelancer.jpeg",
   },
 ];
