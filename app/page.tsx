@@ -11,6 +11,7 @@ import { useRef, useEffect } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Event } from "@/store/Data";
+import ScrollSign from "@/components/ScrollSign";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Home() {
@@ -69,6 +70,7 @@ export default function Home() {
           image="/profile.jpg"
         />
       </div>
+      <ScrollSign />
       <div className="">
         <h1 className="text-9xl font-bold text-center">
           MY <span className="text-[#b2c73a]">PROJECTS</span>

@@ -11,7 +11,7 @@ export const EVENTS: Event[] = [
     img: "/archive/hsbc.jpg",
   },
   {
-    year: "2024",
+    year: "2023",
     title: "Full Stack Developer",
     img: "/archive/developer.jpeg",
   },
@@ -26,7 +26,7 @@ export const EVENTS: Event[] = [
     img: "/archive/sanskriti.png",
   },
   {
-    year: "2023",
+    year: "2024",
     title: "FreeLancer",
     img: "/archive/freelancer.jpeg",
   },
