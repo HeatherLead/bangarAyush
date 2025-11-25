@@ -7,7 +7,10 @@ export default function ScrollImageSeq() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef(null);
 
-  const frameCount = 102;
+  const frameStart = 3;
+  const frameEnd = 102;
+  const frameCount = frameEnd - frameStart + 1;
+
   const imagesRef = useRef<HTMLImageElement[]>([]);
   const [loaded, setLoaded] = useState(false);
 
@@ -15,15 +18,13 @@ export default function ScrollImageSeq() {
     let loadedImages = 0;
     const imgs: HTMLImageElement[] = [];
 
-    for (let i = 1; i <= frameCount; i++) {
+    for (let i = frameStart; i <= frameEnd; i++) {
       const img = new Image();
       img.src = `/signSeq/ezgif-frame-${String(i).padStart(3, "0")}.png`;
 
       img.onload = () => {
         loadedImages++;
-        if (loadedImages === frameCount) {
-          setLoaded(true);
-        }
+        if (loadedImages === frameCount) setLoaded(true);
       };
 
       imgs.push(img);
@@ -32,7 +33,6 @@ export default function ScrollImageSeq() {
     imagesRef.current = imgs;
   }, []);
 
-  // Scroll animation
   useEffect(() => {
     if (!loaded) return;
 
@@ -41,39 +41,65 @@ export default function ScrollImageSeq() {
     const canvas = canvasRef.current!;
     const ctx = canvas.getContext("2d")!;
 
-    // 💡 Auto-match your image size
-    const firstImage = imagesRef.current[0];
-    canvas.width = firstImage.width;
-    canvas.height = firstImage.height;
+    const first = imagesRef.current[0];
+    canvas.width = first.width;
+    canvas.height = first.height;
 
-    const frameObj = { currentFrame: 0 };
+    const frameObj = { frame: 0 };
 
     const render = () => {
-      const frame = Math.floor(frameObj.currentFrame);
-      const img = imagesRef.current[frame];
+      const img = imagesRef.current[Math.floor(frameObj.frame)];
       if (!img) return;
-
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
     };
 
     render();
 
-    gsap.to(frameObj, {
-      currentFrame: frameCount - 1,
-      snap: "currentFrame",
-      ease: "none",
-      onUpdate: render,
+    const tl = gsap.timeline({
       scrollTrigger: {
         trigger: containerRef.current,
         start: "top top",
         end: "bottom bottom",
         scrub: 1,
-        markers: true,
       },
     });
+    tl.fromTo(
+      canvas,
+      { opacity: 0 },
+      { opacity: 1, duration: 0.1, ease: "none" }
+    );
 
-    return () => ScrollTrigger.getAll().forEach((st) => st.kill());
+    tl.to(frameObj, {
+      frame: frameCount - 1,
+      snap: "frame",
+      ease: "none",
+      duration: 1,
+      onUpdate: render,
+    });
+
+    tl.to(
+      canvas,
+      {
+        scale: 0.7,
+        duration: 0.4,
+        ease: "power1.out",
+        transformOrigin: "center center",
+      },
+      ">"
+    );
+
+    tl.to(
+      canvas,
+      {
+        opacity: 0,
+        duration: 0.4,
+        ease: "power1.out",
+      },
+      "<"
+    );
+
+    return () => ScrollTrigger.getAll().forEach((s) => s.kill());
   }, [loaded]);
 
   return (
@@ -82,7 +108,7 @@ export default function ScrollImageSeq() {
         ref={canvasRef}
         className="fixed top-1/2 left-1/2 
                    -translate-x-1/2 -translate-y-1/2 
-                   w-[600px]"
+                   w-[1/2] origin-center"
       />
     </div>
   );
