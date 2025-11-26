@@ -22,7 +22,9 @@ export default function DockWrapper() {
     {
       icon: <Mail size={24} />,
       label: "Messages",
-      onClick: () => {},
+      onClick: () => {
+        window.open("/contact", "_self");
+      },
     },
   ];
 

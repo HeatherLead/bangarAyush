@@ -71,31 +71,8 @@ export default function Home() {
         />
       </div>
       <ScrollSign />
-      <div className="">
-        <h1 className="text-9xl font-bold text-center">
-          MY <span className="text-[#b2c73a]">PROJECTS</span>
-        </h1>
-        <ThreeDHoverGallery
-          itemWidth={4}
-          itemHeight={15}
-          gap={0.6}
-          perspective={40}
-          hoverScale={12}
-          transitionDuration={1.5}
-          grayscaleStrength={0.8}
-          brightnessLevel={0.6}
-          activeWidth={35}
-          enableKeyboardNavigation={true}
-          onImageClick={(index, image) =>
-            console.log(`Clicked image ${index + 1}`)
-          }
-          onImageHover={(index, image) =>
-            console.log(`Hovered image ${index + 1}`)
-          }
-        />
-      </div>
 
-      <div className="p-5">
+      <div className="p-5 bg-[#282c20] text-white">
         <h1 className="text-7xl font-bold">
           MY <span className="text-[#b2c73a]">EXPERIENCES</span>
         </h1>
@@ -133,6 +110,30 @@ export default function Home() {
             </section>
           </div>
         </div>
+      </div>
+
+      <div className="">
+        <h1 className="text-9xl font-bold text-center">
+          MY <span className="text-[#b2c73a]">PROJECTS</span>
+        </h1>
+        <ThreeDHoverGallery
+          itemWidth={4}
+          itemHeight={15}
+          gap={0.6}
+          perspective={40}
+          hoverScale={12}
+          transitionDuration={1.5}
+          grayscaleStrength={0.8}
+          brightnessLevel={0.6}
+          activeWidth={35}
+          enableKeyboardNavigation={true}
+          onImageClick={(index, image) =>
+            console.log(`Clicked image ${index + 1}`)
+          }
+          onImageHover={(index, image) =>
+            console.log(`Hovered image ${index + 1}`)
+          }
+        />
       </div>
 
       <div className="p-20 flex flex-col items-center gap-20">

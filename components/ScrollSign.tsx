@@ -86,7 +86,7 @@ export default function ScrollImageSeq() {
         ease: "power1.out",
         transformOrigin: "center center",
       },
-      ">"
+      "<"
     );
 
     tl.to(
@@ -103,7 +103,14 @@ export default function ScrollImageSeq() {
   }, [loaded]);
 
   return (
-    <div ref={containerRef} className="h-[300vh] w-full">
+    <div
+      ref={containerRef}
+      className="h-[300vh] w-full  p-20 md:p-40 flex flex-col justify-center items-center"
+    >
+      <h1 className=" text-center text-9xl font-bold">
+        THERE IS ALWAYS A BIGGER BOWL THAN A FISH I DONT KNOW WHAT THE HELL I AM
+        WRITING BUT IT FEELS GOOD LETS SEE HOW IT TURNS OUT TO BE
+      </h1>
       <canvas
         ref={canvasRef}
         className="fixed top-1/2 left-1/2 

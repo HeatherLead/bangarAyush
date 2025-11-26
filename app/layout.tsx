@@ -33,13 +33,6 @@ export default function RootLayout({
           scaleOnClick={true}
           glowEffect={true}
         />
-        <SmokeyCursor
-          simulationResolution={64}
-          dyeResolution={512}
-          densityDissipation={5}
-          velocityDissipation={3}
-          enableShading={false}
-        />
         {children}
       </body>
     </html>
