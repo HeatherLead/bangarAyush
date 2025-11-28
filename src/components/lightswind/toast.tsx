@@ -1,10 +1,8 @@
-
 import * as React from "react";
 import { cn } from "../lib/utils";
 import { X } from "lucide-react";
 import { cva } from "class-variance-authority";
 import { Progress } from "./progress";
-
 
 /* Toast Components */
 const ToastProvider = ({ children }: { children: React.ReactNode }) => {
@@ -19,7 +17,7 @@ const ToastViewport = React.forwardRef<
     ref={ref}
     className={cn(
       `fixed z-[40] flex flex-col-reverse gap-2 right-4 
-      top-4 w-auto max-w-sm `, 
+      top-4 w-auto max-w-sm `,
       className
     )}
     {...props}
@@ -54,14 +52,19 @@ export interface ToastProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
-  ({ className, variant = "default", duration = 5000, onClose, ...props }, ref) => {
+  (
+    { className, variant = "default", duration = 5000, onClose, ...props },
+    ref
+  ) => {
     const [progress, setProgress] = React.useState(0);
     const [isOpen, setIsOpen] = React.useState(true);
-    const intervalRef = React.useRef<ReturnType<typeof setInterval> | null>(null);
+    const intervalRef = React.useRef<ReturnType<typeof setInterval> | null>(
+      null
+    );
 
     React.useEffect(() => {
       if (!isOpen) return;
-      
+
       const startTime = Date.now();
       const endTime = startTime + duration;
 
@@ -96,13 +99,13 @@ const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
       <div
         ref={ref}
         className={cn(
-          toastVariants({ variant }), 
-          "relative z-50 pb-2",  // Removed fixed positioning for better stacking
+          toastVariants({ variant }),
+          "relative z-50 pb-2", // Removed fixed positioning for better stacking
           className
         )}
-        style={{ 
-          marginBottom: '8px',  // Add spacing between toasts
-          zIndex: 51  // Ensure proper stacking
+        style={{
+          marginBottom: "8px", // Add spacing between toasts
+          zIndex: 51, // Ensure proper stacking
         }}
         {...props}
       >
@@ -110,25 +113,31 @@ const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
           {props.children}
           {/* Bottom Progress Bar */}
           <div className="absolute bottom-0 left-0 right-0 h-1">
-            <Progress 
-              value={progress} 
+            <Progress
+              value={progress}
               className="h-1 rounded-none"
               indicatorClassName={cn(
-                variant === "destructive" ? "bg-red-600" : 
-                variant === "success" ? "bg-green-600" : 
-                variant === "warning" ? "bg-yellow-600" : 
-                variant === "info" ? "bg-blue-600" : 
-                "bg-gray-600"
+                variant === "destructive"
+                  ? "bg-red-600"
+                  : variant === "success"
+                  ? "bg-green-600"
+                  : variant === "warning"
+                  ? "bg-yellow-600"
+                  : variant === "info"
+                  ? "bg-blue-600"
+                  : "bg-gray-600"
               )}
             />
           </div>
         </div>
 
         {/* Close Button */}
-        <ToastClose onClick={() => {
-          setIsOpen(false);
-          onClose?.();
-        }} />
+        <ToastClose
+          onClick={() => {
+            setIsOpen(false);
+            onClose?.();
+          }}
+        />
       </div>
     );
   }
@@ -157,11 +166,7 @@ const ToastTitle = React.forwardRef<
   HTMLHeadingElement,
   React.HTMLAttributes<HTMLHeadingElement>
 >(({ className, ...props }, ref) => (
-  <h2
-    ref={ref}
-    className={cn("text-sm font-semibold", className)}
-    {...props}
-  />
+  <h2 ref={ref} className={cn("text-sm font-semibold", className)} {...props} />
 ));
 ToastTitle.displayName = "ToastTitle";
 
@@ -169,11 +174,7 @@ const ToastDescription = React.forwardRef<
   HTMLParagraphElement,
   React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, ...props }, ref) => (
-  <p
-    ref={ref}
-    className={cn("text-sm opacity-90", className)}
-    {...props}
-  />
+  <p ref={ref} className={cn("text-sm opacity-90", className)} {...props} />
 ));
 ToastDescription.displayName = "ToastDescription";
 
