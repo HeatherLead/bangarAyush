@@ -5,7 +5,7 @@ import DockWrapper from "@/components/DockWrapper";
 import ThreeDHoverGallery from "@/src/components/lightswind/3d-hover-gallery";
 import ImageReveal from "@/src/components/lightswind/image-reveal";
 import ShinyText from "@/src/components/lightswind/shiny-text";
-import { EVENTS } from "@/store/Data";
+import { EVENTS, PROJECT_URLS } from "@/store/Data";
 import { ReactLenis, useLenis } from "lenis/react";
 import { useRef, useEffect } from "react";
 import { gsap } from "gsap";
@@ -113,10 +113,28 @@ export default function Home() {
       </div>
 
       <div className="">
-        <h1 className="text-9xl font-bold text-center">
+        <h1 className="text-9xl font-bold text-center mt-20">
           MY <span className="text-[#b2c73a]">PROJECTS</span>
         </h1>
         <ThreeDHoverGallery
+          images={[
+            "/project/vex.png",
+            "/project/Sanskriti.png",
+            "/project/nexus.png",
+            "/project/moniter.png",
+            "/project/poster.png",
+            "/project/drona.png",
+            "/project/weather.png",
+          ]}
+          titles={[
+            "Vex",
+            "Sanskriti",
+            "Swift Nexus",
+            "Monitering System",
+            "Poster E-commerce",
+            "Drona Kavach",
+            "Weather",
+          ]}
           itemWidth={4}
           itemHeight={15}
           gap={0.6}
@@ -127,9 +145,10 @@ export default function Home() {
           brightnessLevel={0.6}
           activeWidth={35}
           enableKeyboardNavigation={true}
-          onImageClick={(index, image) =>
-            console.log(`Clicked image ${index + 1}`)
-          }
+          onImageClick={(index, image) => {
+            const url = PROJECT_URLS[index];
+            if (url) window.open(url, "_blank");
+          }}
           onImageHover={(index, image) =>
             console.log(`Hovered image ${index + 1}`)
           }

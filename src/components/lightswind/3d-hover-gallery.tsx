@@ -23,6 +23,7 @@ export interface ThreeDHoverGalleryProps {
   onImageClick?: (index: number, image: string) => void;
   onImageHover?: (index: number, image: string) => void;
   onImageFocus?: (index: number, image: string) => void;
+  titles?: string[];
 }
 
 const ThreeDHoverGallery: React.FC<ThreeDHoverGalleryProps> = ({
@@ -56,6 +57,7 @@ const ThreeDHoverGallery: React.FC<ThreeDHoverGalleryProps> = ({
   onImageClick,
   onImageHover,
   onImageFocus,
+  titles = [],
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
@@ -208,20 +210,29 @@ const ThreeDHoverGallery: React.FC<ThreeDHoverGalleryProps> = ({
         {images.map((image, index) => (
           <div
             key={index}
-            // Individual image item, applies styling, interactivity, and accessibility attributes.
-            className="relative will-change-transform rounded-lg shadow-lg" // Added Tailwind classes for rounded corners and shadow
+            className="relative will-change-transform rounded-lg shadow-lg overflow-hidden"
             style={getItemStyle(index)}
-            tabIndex={enableKeyboardNavigation ? 0 : -1} // Make div focusable if keyboard navigation is enabled
+            tabIndex={enableKeyboardNavigation ? 0 : -1}
             onClick={() => handleImageClick(index, image)}
             onMouseEnter={() => handleImageHover(index, image)}
             onMouseLeave={handleImageLeave}
             onFocus={() => handleImageFocus(index, image)}
-            onBlur={() => setFocusedIndex(null)} // Clear focused state on blur
+            onBlur={() => setFocusedIndex(null)}
             onKeyDown={(e) => handleKeyDown(e, index)}
-            role="button" // Indicate that this div acts as a button
-            aria-label={`Image ${index + 1} of ${images.length}`} // Accessible label
-            aria-pressed={activeIndex === index} // Indicate if the button is "pressed" (active)
-          />
+            role="button"
+            aria-label={`Image ${index + 1} of ${images.length}`}
+            aria-pressed={activeIndex === index}
+          >
+            <div
+              className={cn(
+                "absolute bottom-0 left-0 w-full text-center text-white text-xl font-semibold p-4",
+                "bg-black/40 backdrop-blur-sm transition-opacity duration-700",
+                activeIndex === index ? "opacity-100" : "opacity-0"
+              )}
+            >
+              {titles[index] ?? `Project ${index + 1}`}
+            </div>
+          </div>
         ))}
       </div>
     </div>

@@ -105,10 +105,11 @@ export default function ScrollImageSeq() {
   return (
     <div
       ref={containerRef}
-      className="h-[200vh] w-full  p-20 md:p-40 flex flex-col justify-center items-center"
+      className="h-[150vh] w-full py-5 px-20 md:px-40 flex flex-col justify-center items-center"
     >
       <h1 className=" text-center text-9xl font-bold">
-        THERE IS ALWAYS A BIGGER BOWL THAN A FISH I DONT KNOW WHAT THE HELL I AM
+        GETTING BETTER EVERYDAY BY TAKING SMALL STEPS AT A TIME TO ACHIEVE THE
+        BEST VERSION OF MYSELF
       </h1>
       <canvas
         ref={canvasRef}
