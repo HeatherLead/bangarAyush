@@ -1,121 +1,70 @@
 "use client";
 
-import {
-  motion,
-  useMotionValue,
-  useSpring,
-  useTransform,
-  AnimatePresence,
-  MotionValue,
-} from "framer-motion";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
 
-function useDockItemSize(
-  mouseX: MotionValue<number>,
-  baseItemSize: number,
-  magnification: number,
-  distance: number,
-  ref: React.RefObject<HTMLDivElement | null>,
-  spring: { mass: number; stiffness: number; damping: number }
-) {
-  const mouseDistance = useTransform(mouseX, (val) => {
-    if (typeof val !== "number" || isNaN(val)) return 0;
-    const rect = ref.current?.getBoundingClientRect() ?? {
-      x: 0,
-      width: baseItemSize,
-    };
-    return val - rect.x - baseItemSize / 2;
-  });
-
-  const targetSize = useTransform(
-    mouseDistance,
-    [-distance, 0, distance],
-    [baseItemSize, magnification, baseItemSize]
-  );
-
-  return useSpring(targetSize, spring);
-}
-
-interface DockItemProps {
+interface VerticalDockItemProps {
   icon: React.ReactNode;
   label: string;
   onClick: () => void;
-  mouseX: MotionValue<number>;
+  active?: boolean;
   baseItemSize: number;
-  magnification: number;
-  distance: number;
-  spring: { mass: number; stiffness: number; damping: number };
   badgeCount?: number;
 }
 
-function DockItem({
+function VerticalDockItem({
   icon,
   label,
   onClick,
-  mouseX,
+  active = false,
   baseItemSize,
-  magnification,
-  distance,
-  spring,
   badgeCount,
-}: DockItemProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isHovered = useMotionValue(0);
-  const size = useDockItemSize(
-    mouseX,
-    baseItemSize,
-    magnification,
-    distance,
-    ref,
-    spring
-  );
+}: VerticalDockItemProps) {
   const [showLabel, setShowLabel] = useState(false);
 
-  useEffect(() => {
-    const unsubscribe = isHovered.on("change", (value) =>
-      setShowLabel(value === 1)
-    );
-    return () => unsubscribe();
-  }, [isHovered]);
-
   return (
-    <motion.div
-      ref={ref}
-      style={{ width: size, height: size }}
-      onHoverStart={() => isHovered.set(1)}
-      onHoverEnd={() => isHovered.set(0)}
-      onFocus={() => isHovered.set(1)}
-      onBlur={() => isHovered.set(0)}
+    <div
+      style={{ width: baseItemSize, height: baseItemSize }}
+      onMouseEnter={() => setShowLabel(true)}
+      onMouseLeave={() => setShowLabel(false)}
+      onFocus={() => setShowLabel(true)}
+      onBlur={() => setShowLabel(false)}
       onClick={onClick}
-      className="relative inline-flex items-center justify-center rounded-full 
-      bg-background    shadow-md  "
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onClick();
+        }
+      }}
+      className={`relative inline-flex items-center justify-center rounded-full border transition-colors shadow-md cursor-pointer ${active
+        ? "bg-[#6b587b] text-[#f2c14e] border-[#f2c14e]/60"
+        : "bg-[#36313b] text-[#edeaf2] border-[#6b587b]/35 hover:bg-[#6b587b] hover:text-white hover:border-[#6b587b]"
+        }`}
       tabIndex={0}
       role="button"
-      aria-haspopup="true"
+      aria-label={label}
     >
       <div className="flex items-center justify-center">{icon}</div>
       {badgeCount !== undefined && badgeCount > 0 && (
-        <span className="fixed -top-2 -right-2 flex items-center justify-center w-5 h-5 text-xs font-bold text-white bg-red-500 rounded-full">
+        <span className="absolute -top-1.5 -right-1.5 flex items-center justify-center w-5 h-5 text-xs font-bold text-white bg-red-500 rounded-full">
           {badgeCount > 99 ? "99+" : badgeCount}
         </span>
       )}
       <AnimatePresence>
         {showLabel && (
           <motion.div
-            initial={{ opacity: 0, y: 0 }}
-            animate={{ opacity: 1, y: -10 }}
-            exit={{ opacity: 0, y: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed -bottom-8 left-1/2 w-fit whitespace-pre rounded-md 
-             bg-[#060606] px-2 py-0.5 text-xs text-white"
-            style={{ x: "-50%" }}
+            initial={{ opacity: 0, x: -4 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -4 }}
+            transition={{ duration: 0.16 }}
+            className="pointer-events-none absolute right-full top-1/2 ml-3 -translate-y-1/2 w-fit whitespace-pre rounded-md bg-[#1f1c22] border border-[#6b587b]/45 px-2.5 py-1 text-xs font-medium text-[#edeaf2] shadow-lg"
             role="tooltip"
           >
             {label}
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.div>
+    </div>
   );
 }
 
@@ -123,81 +72,64 @@ export interface DockItem {
   icon: React.ReactNode;
   label: string;
   onClick: () => void;
+  active?: boolean;
   badgeCount?: number;
 }
 
 interface DockProps {
   items: DockItem[];
   className?: string;
-  spring?: { mass: number; stiffness: number; damping: number };
-  magnification?: number;
-  distance?: number;
-  panelHeight?: number;
-  dockHeight?: number;
   baseItemSize?: number;
-  position?: "top";
 }
 
 export default function Dock({
   items,
   className = "",
-  spring = { mass: 0.1, stiffness: 150, damping: 12 },
-  magnification = 70,
-  distance = 200,
-  panelHeight = 64,
-  dockHeight = 256,
-  baseItemSize = 50,
-  position = "top",
+  baseItemSize = 46,
 }: DockProps) {
-  const mouseX = useMotionValue(Infinity);
-  const isHovered = useMotionValue(0);
-
-  const maxHeight = useMemo(
-    () => Math.max(dockHeight, magnification + magnification / 2 + 4),
-    [magnification, dockHeight]
-  );
-
-  const animatedHeight = useSpring(
-    useTransform(isHovered, [0, 1], [panelHeight, maxHeight]),
-    spring
-  );
-
   return (
-    <motion.div
-      style={{ height: animatedHeight }}
-      className="mx-2 flex max-w-full items-center fixed z-50"
-    >
-      <motion.div
-        onMouseMove={({ pageX }) => {
-          isHovered.set(1);
-          mouseX.set(pageX);
-        }}
-        onMouseLeave={() => {
-          isHovered.set(0);
-          mouseX.set(Infinity);
-        }}
-        className={`fixed bottom-2 left-1/2 -translate-x-1/2 transform 
-            flex items-end gap-4 w-fit rounded-2xl top-5
-             border border-gray-300   px-4 pb-2 ${className}`}
-        style={{ height: panelHeight }}
-        role="toolbar"
+    <>
+      {/* Desktop: Fixed vertical dock at top-left (no size growth on hover) */}
+      <nav
+        className={`fixed top-5 right-5 z-50 hidden md:flex flex-col items-center gap-3 w-fit rounded-2xl bg-[#2b282e]/80 backdrop-blur-xl border border-[#6b587b]/40 shadow-xl shadow-black/40 p-2.5 ${className}`}
         aria-label="Application dock"
       >
         {items.map((item, index) => (
-          <DockItem
+          <VerticalDockItem
             key={index}
             icon={item.icon}
             label={item.label}
             onClick={item.onClick}
-            mouseX={mouseX}
+            active={item.active}
             baseItemSize={baseItemSize}
-            magnification={magnification}
-            distance={distance}
-            spring={spring}
             badgeCount={item.badgeCount}
           />
         ))}
-      </motion.div>
-    </motion.div>
+      </nav>
+
+      {/* Mobile: Icon-only bottom app navigation bar */}
+      <nav
+        aria-label="Mobile navigation"
+        className="fixed bottom-0 inset-x-0 z-50 flex md:hidden items-center justify-around border-t border-[#6b587b]/35 bg-[#221f25]/95 backdrop-blur-xl px-4 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] shadow-[0_-8px_28px_rgba(0,0,0,0.5)]"
+      >
+        {items.map((item, index) => (
+          <button
+            key={index}
+            type="button"
+            onClick={item.onClick}
+            aria-label={item.label}
+            className={`relative flex min-h-[42px] flex-1 items-center justify-center py-1.5 transition-colors cursor-pointer ${item.active
+              ? "text-[#f2c14e]"
+              : "text-[#a59daf] active:text-[#edeaf2]"
+              }`}
+          >
+            <div className="flex items-center justify-center">{item.icon}</div>
+            {item.active && (
+              <span className="absolute -bottom-0.5 h-1 w-5 rounded-full bg-[#f2c14e]" />
+            )}
+          </button>
+        ))}
+      </nav>
+    </>
   );
 }

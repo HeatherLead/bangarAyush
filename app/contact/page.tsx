@@ -1,118 +1,133 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
+import { Send } from "lucide-react";
+import { useToast } from "@/src/components/hooks/use-toast";
 import {
-  Mail,
-  MapPin,
-  Phone,
-  Twitter,
-  Instagram,
-  Linkedin,
-  Send,
-} from "lucide-react";
-import DockWrapper from "@/components/DockWrapper";
+  Toast,
+  ToastDescription,
+  ToastProvider,
+  ToastTitle,
+  ToastViewport,
+} from "@/src/components/lightswind/toast";
 
-export default function ContactPageLight() {
+const SUBJECT_OPTIONS = [
+  "Connect with me",
+  "Full Stack",
+  "Photo/Video",
+  "Sanskriti",
+] as const;
+
+export default function ContactPage() {
+  const { toast, toasts, dismiss } = useToast();
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [subject, setSubject] = useState<string>(SUBJECT_OPTIONS[0]);
+  const [message, setMessage] = useState("");
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    // Hook your email service here using { name, email, subject, message }
+    toast({
+      title: "Message sent!",
+      description: "Thanks for reaching out — I'll reply soon.",
+      variant: "success",
+      duration: 4000,
+    });
+
+    setName("");
+    setEmail("");
+    setSubject(SUBJECT_OPTIONS[0]);
+    setMessage("");
+  };
+
   return (
-    <div className="min-h-screen bg-white text-gray-800 flex flex-col items-center justify-center p-4 relative overflow-hidden font-sans">
-      <div className="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-linear-to-br from-cyan-400 to-blue-600 rounded-full blur-[120px] opacity-30 pointer-events-none" />
-      <div className="absolute bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-linear-to-tr from-purple-500 to-pink-600 rounded-full blur-[120px] opacity-30 pointer-events-none" />
-      <DockWrapper />
+    <ToastProvider>
+      <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#2b282e] px-5 py-10 pb-24 text-[#edeaf2] md:py-12 md:pr-24">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-1/2 h-[480px] w-[480px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(107,88,123,0.22)_0%,transparent_70%)] blur-2xl"
+        />
 
-      <div className="relative z-10 w-full max-w-6xl mt-20">
-        <div className="bg-white/70 backdrop-blur-xl border border-white/40 rounded-3xl overflow-hidden shadow-2xl p-3">
-          <div className="flex justify-between">
-            <div
-              id="aboutBar"
-              className="bar flex gap-2 transition-all duration-100  rounded-t-xl"
-            >
-              <div className=" w-4 h-4 border border-white rounded-full cursor-pointer bg-[#FF1D25]"></div>
-              <div className=" w-4 h-4 border border-white rounded-full cursor-pointer bg-[#FF931E]"></div>
-              <div className=" w-4 h-4 border border-white rounded-full cursor-pointer bg-[#8CC63F]"></div>
-            </div>
+        <div className="relative z-10 w-full max-w-2xl space-y-8">
+          <div className="space-y-2">
+            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+              GET IN{" "}
+              <span className="text-[#6b587b] drop-shadow-[0_2px_20px_rgba(107,88,123,0.4)]">
+                TOUCH
+              </span>
+            </h1>
+            <p className="text-xs sm:text-sm text-[#a59daf]">
+              Have a project, idea, or collaboration in mind? Drop a note.
+            </p>
           </div>
-          <div className="w-full p-10 md:pl-16">
-            <form className="space-y-10">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                <div className="relative">
-                  <input
-                    type="text"
-                    id="firstName"
-                    className="peer w-full bg-transparent border-b border-gray-300 focus:border-black text-gray-900 py-2 focus:outline-none transition-colors placeholder-transparent"
-                    placeholder="First Name"
-                  />
-                  <label
-                    htmlFor="firstName"
-                    className="absolute left-0 -top-3.5 text-gray-500 text-sm transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-500 peer-placeholder-shown:top-2 peer-focus:-top-3.5 peer-focus:text-gray-600 peer-focus:text-sm"
-                  >
-                    First Name
-                  </label>
-                </div>
-                <div className="relative">
-                  <input
-                    type="text"
-                    id="lastName"
-                    className="peer w-full bg-transparent border-b border-gray-300 focus:border-black text-gray-900 py-2 focus:outline-none transition-colors placeholder-transparent"
-                    placeholder="Last Name"
-                  />
-                  <label
-                    htmlFor="lastName"
-                    className="absolute left-0 -top-3.5 text-gray-500 text-sm transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-500 peer-placeholder-shown:top-2 peer-focus:-top-3.5 peer-focus:text-gray-600 peer-focus:text-sm"
-                  >
-                    Last Name
-                  </label>
-                </div>
-              </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+          <div className="rounded-2xl border border-[#6b587b]/35 bg-[#221f25]/85 p-6 shadow-2xl shadow-black/45 backdrop-blur-xl sm:p-8">
+            <form onSubmit={handleSubmit} className="space-y-7">
+              <div className="grid grid-cols-1 gap-7 sm:grid-cols-2">
+                <div className="relative">
+                  <input
+                    type="text"
+                    id="name"
+                    required
+                    autoComplete="name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Name"
+                    className="peer w-full border-b border-[#6b587b]/40 bg-transparent py-2 text-base text-[#edeaf2] placeholder-transparent transition-colors focus:border-[#f2c14e] focus:outline-none"
+                  />
+                  <label
+                    htmlFor="name"
+                    className="absolute left-0 -top-3.5 text-xs text-[#a59daf] transition-all peer-placeholder-shown:top-2 peer-placeholder-shown:text-sm peer-placeholder-shown:text-[#7b6f8a] peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-[#f2c14e]"
+                  >
+                    Name
+                  </label>
+                </div>
+
                 <div className="relative">
                   <input
                     type="email"
                     id="email"
-                    className="peer w-full bg-transparent border-b border-gray-300 focus:border-black text-gray-900 py-2 focus:outline-none transition-colors placeholder-transparent"
+                    required
+                    autoComplete="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                     placeholder="Email"
+                    className="peer w-full border-b border-[#6b587b]/40 bg-transparent py-2 text-base text-[#edeaf2] placeholder-transparent transition-colors focus:border-[#f2c14e] focus:outline-none"
                   />
                   <label
                     htmlFor="email"
-                    className="absolute left-0 -top-3.5 text-gray-500 text-sm transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-500 peer-placeholder-shown:top-2 peer-focus:-top-3.5 peer-focus:text-gray-600 peer-focus:text-sm"
+                    className="absolute left-0 -top-3.5 text-xs text-[#a59daf] transition-all peer-placeholder-shown:top-2 peer-placeholder-shown:text-sm peer-placeholder-shown:text-[#7b6f8a] peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-[#f2c14e]"
                   >
                     Email
                   </label>
                 </div>
-                <div className="relative">
-                  <input
-                    type="tel"
-                    id="phone"
-                    className="peer w-full bg-transparent border-b border-gray-300 focus:border-black text-gray-900 py-2 focus:outline-none transition-colors placeholder-transparent"
-                    placeholder="Phone"
-                    defaultValue="+91 "
-                  />
-                  <label
-                    htmlFor="phone"
-                    className="absolute left-0 -top-3.5 text-gray-500 text-sm transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-500 peer-placeholder-shown:top-2 peer-focus:-top-3.5 peer-focus:text-gray-600 peer-focus:text-sm"
-                  >
-                    Phone Number
-                  </label>
-                </div>
               </div>
 
-              <div className="pt-4">
-                <p className="text-gray-800 mb-4 font-bold">Subject?</p>
-                <div className="flex flex-wrap gap-6">
-                  {[
-                    "Connect with me",
-                    "Full Stack",
-                    "Photo/Video",
-                    "Sanskriti",
-                  ].map((option) => (
+              <div className="space-y-3 pt-1">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#a59daf]">
+                  Subject
+                </p>
+                <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 sm:flex sm:flex-wrap sm:gap-5">
+                  {SUBJECT_OPTIONS.map((option) => (
                     <label
                       key={option}
-                      className="flex items-center cursor-pointer space-x-2"
+                      className="flex cursor-pointer items-center gap-2 text-xs sm:text-sm text-[#a59daf] transition-colors hover:text-[#edeaf2]"
                     >
                       <input
                         type="radio"
                         name="subject"
-                        className="accent-black w-4 h-4 cursor-pointer"
+                        value={option}
+                        checked={subject === option}
+                        onChange={() => setSubject(option)}
+                        className="h-3.5 w-3.5 cursor-pointer accent-[#f2c14e]"
                       />
-                      <span className="text-sm text-gray-600 hover:text-black transition">
+                      <span
+                        className={
+                          subject === option ? "text-[#edeaf2]" : undefined
+                        }
+                      >
                         {option}
                       </span>
                     </label>
@@ -120,49 +135,62 @@ export default function ContactPageLight() {
                 </div>
               </div>
 
-              <div className="relative pt-4">
-                <input
-                  type="text"
+              <div className="relative pt-2">
+                <textarea
                   id="message"
-                  className="peer w-full bg-transparent border-b border-gray-300 focus:border-black text-gray-900 py-2 focus:outline-none transition-colors placeholder-transparent"
+                  required
+                  rows={3}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
                   placeholder="Message"
+                  className="peer w-full resize-none border-b border-[#6b587b]/40 bg-transparent py-2 text-base text-[#edeaf2] placeholder-transparent transition-colors focus:border-[#f2c14e] focus:outline-none"
                 />
                 <label
                   htmlFor="message"
-                  className="absolute left-0 top-0.5 text-gray-500 text-sm transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-500 peer-placeholder-shown:top-6 peer-focus:top-0.5 peer-focus:text-gray-600 peer-focus:text-sm"
+                  className="absolute left-0 -top-2 text-xs text-[#a59daf] transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-placeholder-shown:text-[#7b6f8a] peer-focus:-top-2 peer-focus:text-xs peer-focus:text-[#f2c14e]"
                 >
                   Message
                 </label>
-                <p className="text-gray-400 text-sm mt-1">
-                  Write your message..
-                </p>
               </div>
 
-              <div className="flex justify-end pt-6 relative">
-                <div className="hidden md:block absolute right-52 bottom-0 opacity-30">
-                  <svg
-                    width="100"
-                    height="40"
-                    viewBox="0 0 100 40"
-                    fill="none"
-                    stroke="black"
-                    strokeDasharray="4 4"
-                  >
-                    <path d="M0 40 Q 50 40 50 20 T 100 0" />
-                  </svg>
-                </div>
+              <div className="flex justify-end pt-1">
                 <button
                   type="submit"
-                  className="bg-black hover:bg-gray-800 text-white px-10 py-3 rounded-lg shadow-xl flex items-center space-x-2 transition transform hover:scale-105"
+                  className="inline-flex w-full sm:w-auto cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#6b587b] px-7 py-2.5 text-sm font-medium text-[#edeaf2] shadow-lg shadow-[#6b587b]/25 transition hover:bg-[#7d6890]"
                 >
                   <span>Send Message</span>
-                  <Send className="w-4 h-4 ml-1" />
+                  <Send className="h-4 w-4" />
                 </button>
               </div>
             </form>
           </div>
         </div>
       </div>
-    </div>
+
+      <ToastViewport>
+        {toasts.map(({ id, title, description, variant, duration, open }) =>
+          open ? (
+            <Toast
+              key={id}
+              variant={variant}
+              duration={duration}
+              onClose={() => dismiss(id)}
+              className="rounded-xl border-[#6b587b]/60 bg-[#221f25]/95 text-[#edeaf2] backdrop-blur-xl shadow-2xl shadow-black/50"
+            >
+              <div>
+                {title && (
+                  <ToastTitle className="text-[#f2c14e]">{title}</ToastTitle>
+                )}
+                {description && (
+                  <ToastDescription className="text-[#c7b8d6]">
+                    {description}
+                  </ToastDescription>
+                )}
+              </div>
+            </Toast>
+          ) : null
+        )}
+      </ToastViewport>
+    </ToastProvider>
   );
 }

@@ -29,6 +29,8 @@ export interface SmoothCursorProps {
   trailLength?: number;
   showTrail?: boolean;
   rotateOnMove?: boolean;
+  baseRotation?: number;
+  hotspot?: "center" | "bottom-left";
   scaleOnClick?: boolean;
   glowEffect?: boolean;
   magneticDistance?: number;
@@ -120,6 +122,8 @@ export function SmoothCursor({
   trailLength = 5,
   showTrail = false,
   rotateOnMove = true,
+  baseRotation = 315,
+  hotspot = "center",
   scaleOnClick = true,
   glowEffect = false,
   magneticDistance = 50,
@@ -136,7 +140,7 @@ export function SmoothCursor({
 
   const lastMousePos = useRef<Position>({ x: 0, y: 0 });
   const velocity = useRef<Position>({ x: 0, y: 0 });
-  const lastUpdateTime = useRef(Date.now());
+  const lastUpdateTime = useRef(0);
   const previousAngle = useRef(0);
   const accumulatedRotation = useRef(0);
 
@@ -178,7 +182,7 @@ export function SmoothCursor({
       if (!showTrail) return;
 
       setTrail(function (prev) {
-        var newTrail = [pos].concat(prev.slice(0, trailLength - 1));
+        const newTrail = [pos].concat(prev.slice(0, trailLength - 1));
         return newTrail;
       });
     };
@@ -355,9 +359,10 @@ export function SmoothCursor({
           position: "fixed",
           left: cursorX,
           top: cursorY,
-          translateX: "-50%",
-          translateY: "-50%",
-          rotate: rotateOnMove ? rotation : 315,
+          translateX: hotspot === "bottom-left" ? "0%" : "-50%",
+          translateY: hotspot === "bottom-left" ? "-100%" : "-50%",
+          transformOrigin: hotspot === "bottom-left" ? "bottom left" : "center",
+          rotate: rotateOnMove ? rotation : baseRotation,
           scale: scale,
           zIndex: 100,
           pointerEvents: "none",

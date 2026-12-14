@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono } from "next/font/google";
 import GradientBackground from "@/src/components/lightswind/gradient-background";
-import SmokeyCursor from "@/src/components/lightswind/smokey-cursor";
-import SmoothCursor from "@/src/components/lightswind/smooth-cursor";
+import SiteCursor from "@/components/SiteCursor";
+import DockWrapper from "@/components/DockWrapper";
 import "./globals.css";
 const jetBrainsMono = JetBrains_Mono({
   subsets: ["latin"],
@@ -26,13 +26,8 @@ export default function RootLayout({
           backdropBlurAmount="xl"
           className="rounded-xl shadow-xl -z-50"
         />
-        <SmoothCursor
-          size={15}
-          color="black"
-          rotateOnMove={false}
-          scaleOnClick={true}
-          glowEffect={true}
-        />
+        <SiteCursor />
+        <DockWrapper />
         {children}
       </body>
     </html>

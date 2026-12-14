@@ -1,13 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #2b282e;
+  --foreground: #edeaf2;
+  --primary: #6b587b;
+  --primary-light: #9e8bb0;
+  --surface: #35313a;
+  --surface-dark: #221f25;
+  --muted: #a59daf;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+}
+
+::selection {
+  background: #6b587b;
+  color: #edeaf2;
 }
 
 body {
@@ -17,4 +28,31 @@ body {
   font-optical-sizing: auto;
   font-weight: 400;
   font-style: normal;
+  overflow-x: clip;
+}
+
+/* Clean modern dark studio desk surface */
+.modern-desk-surface {
+  background-color: #18151d;
+  background-image: radial-gradient(
+    ellipse at center,
+    rgba(107, 88, 123, 0.22) 0%,
+    rgba(24, 21, 29, 0.88) 65%,
+    rgba(16, 14, 20, 0.98) 100%
+  );
+}
+
+/* Sleek matte hardcover binding for open project book */
+.modern-book-cover {
+  background-color: #201c26;
+  background-image: linear-gradient(
+    135deg,
+    rgba(158, 139, 176, 0.1) 0%,
+    transparent 45%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(237, 234, 242, 0.14),
+    inset 0 -2px 8px rgba(0, 0, 0, 0.6),
+    0 32px 80px rgba(0, 0, 0, 0.85);
 }

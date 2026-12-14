@@ -16,8 +16,8 @@ const ToastViewport = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      `fixed z-[40] flex flex-col-reverse gap-2 right-4 
-      top-4 w-auto max-w-sm `,
+      `fixed z-[60] flex flex-col-reverse gap-2 right-4 left-4 sm:left-auto
+      top-4 sm:right-24 w-auto max-w-sm`,
       className
     )}
     {...props}
@@ -27,7 +27,7 @@ const ToastViewport = React.forwardRef<
 ToastViewport.displayName = "ToastViewport";
 
 const toastVariants = cva(
-  `group relative flex w-96 items-center justify-between overflow-hidden rounded-md border   p-4 pr-8 shadow-lg transition-all 
+  `group relative flex w-full sm:w-96 items-center justify-between overflow-hidden rounded-md border   p-4 pr-8 shadow-lg transition-all 
   bg-background text-foreground`,
   {
     variants: {
