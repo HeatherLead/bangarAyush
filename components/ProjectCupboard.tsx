@@ -64,7 +64,7 @@ export default function ProjectCupboard() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#f2c14e] opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[#f2c14e]" />
             </span>
-            <span>07 VOLUMES · INTERACTIVE SHELF</span>
+            <span>07 VOLUMES · PROJECTS</span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl xl:text-7xl font-bold tracking-tight leading-[1.03]">
@@ -75,18 +75,14 @@ export default function ProjectCupboard() {
           </h1>
 
           <p className="max-w-md text-sm sm:text-base leading-relaxed text-[#a59daf]">
-            A curated bookshelf of applications, tools, and systems I&apos;ve
-            built. Click any volume to pull it off the shelf and open it flat on
-            the desk.
+            A curated shelf for all my applications, tools, and systems I&apos;ve
+            built. Click any volume to pull it off the shelf and open it.
           </p>
 
           {/* Live Hover / Inspection Status Pill */}
           <div className="min-h-[40px] pt-1">
             {hoveredBook && !activeSlug ? (
               <div className="inline-flex items-center gap-2.5 rounded-lg border border-[#6b587b]/65 bg-[#221f25]/95 px-3.5 py-2 text-xs tracking-wider text-[#edeaf2] shadow-lg">
-                <span className="rounded border border-[#f2c14e]/60 bg-[#35313a] px-1.5 py-0.5 text-[10px] font-bold text-[#f2c14e]">
-                  CLICK
-                </span>
                 <span className="font-bold text-[#f2c14e]">
                   VOL. {hoveredBook.roman} · {hoveredBook.title.toUpperCase()}
                 </span>
@@ -352,13 +348,11 @@ function ShelfBookButton({
       onFocus={() => onHover(book)}
       onBlur={() => onHover(null)}
       aria-label={`Inspect ${book.title} project`}
-      className={`group relative flex ${style.heightPct} ${style.widthClass} ${
-        style.tiltClass ?? ""
-      } shrink-0 cursor-pointer rounded-t-[3px] rounded-b-[2px] transition-[transform,box-shadow] duration-200 ease-out will-change-transform ${
-        isTakenOut
+      className={`group relative flex ${style.heightPct} ${style.widthClass} ${style.tiltClass ?? ""
+        } shrink-0 cursor-pointer rounded-t-[3px] rounded-b-[2px] transition-[transform,box-shadow] duration-200 ease-out will-change-transform ${isTakenOut
           ? "opacity-0 pointer-events-none"
           : "hover:-translate-y-[8%] hover:rotate-0 hover:scale-[1.06] hover:z-10 hover:ring-1 hover:ring-[#f2c14e]/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2c14e] shadow-[-2px_2px_6px_rgba(0,0,0,0.48)] hover:shadow-[-6px_8px_16px_rgba(0,0,0,0.65),0_0_16px_rgba(242,193,78,0.3)]"
-      }`}
+        }`}
     >
       <BookSpineFace book={book} style={style} />
     </button>
